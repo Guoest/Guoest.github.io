@@ -1,8 +1,9 @@
 <div class="language-toggle">
   <div class="toggle-switch">
-    <input type="checkbox" id="languageToggle" class="toggle-input" aria-label="Toggle language">
+    <input type="checkbox" id="languageToggle" class="toggle-input" autocomplete="off"
+      {% if page.lang == 'zh' %}checked aria-label="切换到英文"{% else %}aria-label="Switch to Chinese"{% endif %}>
     <label for="languageToggle" class="toggle-label">
-      <span class="toggle-text">EN</span>
+      <span class="toggle-text">{% if page.lang == 'zh' %}中文{% else %}EN{% endif %}</span>
     </label>
   </div>
 </div>

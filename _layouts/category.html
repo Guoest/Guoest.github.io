@@ -9,15 +9,23 @@ layout: default
 
   {%- if site.posts.size > 0 -%}
     <!-- Filter posts by language -->
-    {%- if page.url contains '/zh' -%}
+    {%- if page.lang == 'zh' -%}
+      {% assign contents_title = '目录' %}
+      {% assign posts_title = '文章列表' %}
+      {% assign short_date = '%Y年%-m月%-d日' %}
+      {% assign date_format = short_date %}
       {%- assign filtered_posts = site.posts | where: "lang", "zh" -%}
     {%- else -%}
+      {% assign contents_title = 'Table of Contents' %}
+      {% assign posts_title = 'Posts' %}
+      {% assign short_date = '%b %-d, %Y' %}
+      {% assign date_format = '%d %B %Y' %}
       {%- assign filtered_posts = site.posts | where_exp: "post", "post.lang != 'zh'" -%}
     {%- endif -%}
 
     <!-- Table of Contents -->
     <div class="toc">
-      <h2>Table of Contents</h2>
+      <h2>{{ contents_title }}</h2>
       {% assign categoryPosts = filtered_posts | where_exp: "post", "post.categories contains page.category" %}
       {% assign postsByYear = categoryPosts | group_by_exp: "post", "post.date | date: '%Y'" %}
       {% for year in postsByYear %}
@@ -28,14 +36,14 @@ layout: default
               <a href="#{{ post.date | date: '%Y-%m-%d' }}-{{ post.title | slugify }}">
                 {{ post.title }}
               </a>
-              <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+              <span class="post-date">{{ post.date | date: short_date }}</span>
             </li>
           {% endfor %}
         </ul>
       {% endfor %}
     </div>
 
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+    <h2 class="post-list-heading">{{ page.list_title | default: posts_title }}</h2>
     <ul class="post-list">
       {%- for post in filtered_posts -%}
         {%- if post.categories contains page.category -%}
@@ -76,7 +84,6 @@ layout: default
             {% endif %}
           </div>
           <div class="post-content-preview">
-            {%- assign date_format = "%d %B %Y" -%}
             <span class="post-meta">{{ post.date | date: date_format }}</span>
             <h3>
               <a class="post-link" href="{{ post.url | relative_url }}">

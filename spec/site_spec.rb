@@ -39,6 +39,20 @@ RSpec.describe 'Site Tests' do
       end
     end
 
+    it 'renders the requested language before JavaScript runs' do
+      %w[/about/ /categories/tech/ /categories/life/].each do |path|
+        en = pages.fetch(path)
+        zh = pages.fetch("/zh#{path}")
+        expect(en.at_css('#languageToggle')['checked']).to be_nil
+        expect(zh.at_css('#languageToggle')['checked']).not_to be_nil
+        expect(zh.at_css('.language-toggle .toggle-text').text).to eq('中文')
+        next unless path.start_with?('/categories/')
+
+        expect(zh.css('.category h2').map(&:text)).to eq(['目录', '文章列表'])
+        expect(en.css('.category h2').map(&:text)).to eq(['Table of Contents', 'Posts'])
+      end
+    end
+
     it 'offers switching only for reciprocal, published translations' do
       pages.each do |path, doc|
         alternates = doc.css('link[hreflang]').to_h { |link| [link['hreflang'], URI(link['href']).path] }
