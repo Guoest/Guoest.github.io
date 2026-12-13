@@ -2,16 +2,7 @@ require 'spec_helper'
 require 'date'
 require 'fileutils'
 
-# Stub ARGV to prevent script execution
-original_argv = ARGV.dup
-ARGV.clear
-ARGV.push('dummy-title', 'tech')
-
 require_relative '../../scripts/new-post'
-
-# Restore original ARGV
-ARGV.clear
-ARGV.concat(original_argv)
 
 RSpec.describe 'new-post.rb' do
   let(:test_title) { "Test Post Title" }

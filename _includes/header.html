@@ -30,7 +30,7 @@
         </div>
       </nav>
 
-      {%- include language-toggle.html -%}
+      {% if en_page and zh_page %}{% include language-toggle.html %}{% endif %}
 
       <div class="dark-mode-toggle">
         <div class="toggle-switch">

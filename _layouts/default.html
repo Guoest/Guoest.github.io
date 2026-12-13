@@ -1,3 +1,9 @@
+{%- comment -%}Translations share a source path under zh/ but can have different permalinks.{%- endcomment -%}
+{%- assign en_path = page.path | remove_first: 'zh/' -%}
+{%- assign zh_path = 'zh/' | append: en_path -%}
+{%- assign documents = site.pages | concat: site.posts -%}
+{%- assign en_page = documents | where: 'path', en_path | first -%}
+{%- assign zh_page = documents | where: 'path', zh_path | first -%}
 <!DOCTYPE html>
 <html lang="{% if page.url contains '/zh' %}zh{% else %}en{% endif %}">
 

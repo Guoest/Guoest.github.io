@@ -29,30 +29,11 @@
     localStorage.setItem(LANG_KEY, lang);
   }
 
-  // Convert URL between languages
-  function getAlternateUrl(targetLang) {
-    const currentPath = window.location.pathname;
-    const currentLang = getCurrentLanguage();
-
-    if (currentLang === targetLang) {
-      return currentPath;
-    }
-
-    if (targetLang === LANGUAGES.ZH) {
-      // English to Chinese: add /zh prefix
-      return '/zh' + currentPath;
-    } else {
-      // Chinese to English: remove /zh prefix
-      return currentPath.replace(/^\/zh/, '') || '/';
-    }
-  }
-
-  // Redirect to target language
   function redirectToLanguage(targetLang) {
-    const targetUrl = getAlternateUrl(targetLang);
-    if (targetUrl !== window.location.pathname) {
-      window.location.href = targetUrl;
-    }
+    if (targetLang === getCurrentLanguage()) return;
+    const lang = targetLang === LANGUAGES.ZH ? 'zh-Hans' : 'en';
+    const alternate = document.querySelector(`link[hreflang="${lang}"]`);
+    if (alternate) window.location.href = alternate.href;
   }
 
   // Auto-redirect on first visit

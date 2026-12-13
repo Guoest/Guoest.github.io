@@ -18,6 +18,45 @@ RSpec.describe 'Site Tests' do
     end
   end
 
+  describe 'Generated navigation' do
+    let(:pages) do
+      Dir['_site/**/*.html'].to_h do |file|
+        [file.delete_prefix('_site').delete_suffix('index.html'), Nokogiri::HTML(File.read(file))]
+      end
+    end
+
+    it 'links posts to their localized home and category with sequential breadcrumb positions' do
+      posts = pages.select { |_, doc| doc.at_css('article.h-entry') }
+      expect(posts).not_to be_empty
+      posts.each do |path, doc|
+        home = path.start_with?('/zh/') ? '/zh/' : '/'
+        crumbs = doc.at_css('.breadcrumbs')
+        links = crumbs.css('a').map { |a| a['href'] }
+        expect(links).to eq([home, "#{home}categories/tech/"]).or eq([home, "#{home}categories/life/"])
+        expect(pages).to include(*links)
+        expect(crumbs.css('meta[itemprop="position"]').map { |m| m['content'] }).to eq(%w[1 2 3])
+        expect(crumbs.css('li').last.text.strip).to eq(doc.at_css('h1.post-title').text)
+      end
+    end
+
+    it 'offers switching only for reciprocal, published translations' do
+      pages.each do |path, doc|
+        alternates = doc.css('link[hreflang]').to_h { |link| [link['hreflang'], URI(link['href']).path] }
+        expect(!!doc.at_css('#languageToggle')).to eq(!alternates.empty?)
+        next if alternates.empty?
+
+        expect(alternates.fetch('x-default')).to eq(alternates.fetch('en'))
+        expect(alternates.fetch('zh-Hans')).to start_with('/zh/')
+        expect(alternates.values).to include(path)
+        alternates.values.uniq.each do |url|
+          expect(pages.fetch(url).css('link[hreflang]').map { |link| URI(link['href']).path }).to include(path)
+        end
+      end
+      expect(pages.fetch('/').at_css('link[hreflang="zh-Hans"]')).not_to be_nil
+      expect(pages.fetch('/archives/').at_css('a[href="/categories/zh/"]')).to be_nil
+    end
+  end
+
   describe 'Configuration' do
     let(:config) { YAML.load_file('_config.yml') }
 

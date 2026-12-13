@@ -43,7 +43,7 @@ def create_post(title, category = 'tech')
   end
 end
 
-# Main execution
+return unless $PROGRAM_NAME == __FILE__
 if ARGV.length < 1
   puts "Usage: ruby scripts/new-post.rb \"Post Title\" [tech|life]"
   puts "Example: ruby scripts/new-post.rb \"My New Post\" tech"

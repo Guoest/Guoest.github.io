@@ -16,8 +16,9 @@ permalink: /archives/
           <span class="post-meta">{{ post.date | date: "%b %-d" }}</span>
           <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
           <span class="post-category">
-            [{% for category in post.categories %}
-              <a href="/categories/{{ category }}/">{{ category | capitalize }}</a>{% unless forloop.last %}, {% endunless %}
+            {% assign categories = post.categories | where_exp: 'name', "name != 'zh'" %}
+            [{% for category in categories %}
+              <a href="{% if post.lang == 'zh' %}/zh{% endif %}/categories/{{ category }}/">{{ category | capitalize }}</a>{% unless forloop.last %}, {% endunless %}
             {% endfor %}]
           </span>
         </li>
