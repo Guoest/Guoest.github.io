@@ -20,7 +20,7 @@ Outside of work, Yicheng is an avid endurance athlete, with numerous Ironman [Tr
 
 ## Experience
 1. **Founder and Principal Consultant,** Beyond Intelligence AI, Jul 2025 – Present
-2. **Senior Machine Learning Engineer,** REA Group, Dec 2023 – Oct 2026
+2. **Senior Machine Learning Engineer,** REA Group, Dec 2023 – Jan 2027
 3. **Senior Systems Engineer,** REA Group, Aug 2021 – Dec 2023
 4. **Lead Site Reliability Engineer,** PwC, Aug 2018 – Aug 2021
 5. **Site Reliability Engineer,** Optiver, Dec 2017 - Jul 2018
