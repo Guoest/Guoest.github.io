@@ -467,22 +467,11 @@ If you have guest contributors:
 - Include guest author credentials and bio
 - Link to their professional profiles
 
-## Category Pages
+## Blog Listing and Legacy Category Pages
 
-Category pages should have:
-- Descriptive `title`
-- Compelling `description` (for meta tags)
-- Introductory paragraph with keywords
+The English and Chinese homepages are the canonical article lists. Keep each published post's category metadata and permalink intact, even though Tech and Life are no longer separate navigation sections.
 
-Example:
-```yaml
----
-layout: category
-title: Tech
-category: tech
-description: "Explore articles about AI, machine learning, MLOps, and software engineering."
----
-```
+Legacy category and archive pages provide immediate redirects to the relevant homepage with a matching canonical tag and are excluded from the sitemap. Keep these routes for old bookmarks, and link new content to the unified list or directly to individual articles.
 
 ## Google Search Console Setup
 

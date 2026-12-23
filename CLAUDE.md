@@ -35,17 +35,17 @@ This is a Jekyll-based personal blog hosted on GitHub Pages with the following s
 
 ### Content Organization
 - **Posts**: Located in `_posts/` directory with naming convention `YYYY-MM-DD-title.md`
-- **Categories**: Two main categories - `tech` (technology/ML/AI content) and `life` (personal stories)
+- **Categories**: Keep existing `tech` and `life` metadata for stable post permalinks; readers see one chronological blog list per language.
 - **Templates**: Post templates available in `_posts/template.md` and `_posts/life-template.md`
 
 ### Layout System
-- **Layouts**: `_layouts/` contains page templates (default.html, home.html, landing.html, category.html)
+- **Layouts**: `_layouts/` contains page templates (default.html, home.html, landing.html, blog_redirect.html)
 - **Includes**: `_includes/` contains reusable components (header.html, footer.html, head.html, etc.)
 - **Theme**: Uses Minima theme with custom styling
 
 ### Custom Features
 - Dark mode toggle (assets/js/darkmode.js)
-- Category-based post filtering 
+- Unified language-filtered chronological post listing; legacy category routes redirect to the corresponding homepage
 - Custom CSS for post images, thumbnails, and categories
 - LaTeX math support via KaTeX
 - Social media integration

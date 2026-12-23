@@ -1,11 +1,12 @@
 # Yicheng Guo's Blog
 
-A personal blog built with Jekyll featuring Tech and Life categories.
+A personal bilingual blog built with Jekyll, with one reverse-chronological article list per language.
 
 ## Site Structure
 
-- **Tech**: Articles about technology, machine learning, AI, and software development
-- **Life**: Personal stories, reflections, and experiences about life beyond technology
+- **Blog:** / and /zh/ show the respective language’s complete article list, newest first.
+- **Legacy routes:** /categories/tech/, /categories/life/ and /archives/ redirect to the main list; Chinese category pages redirect to /zh/.
+- **Post categories:** Retained in front matter to preserve existing article permalinks. They are not shown as separate navigation sections.
 
 ## Run locally
 

@@ -1,6 +1,7 @@
 require 'spec_helper'
 require 'html-proofer'
 require 'yaml'
+require 'time'
 
 RSpec.describe 'Site Tests' do
   before(:all) do
@@ -25,32 +26,78 @@ RSpec.describe 'Site Tests' do
       end
     end
 
-    it 'links posts to their localized home and category with sequential breadcrumb positions' do
+    it 'links posts directly to their localized blog with sequential breadcrumb positions' do
       posts = pages.select { |_, doc| doc.at_css('article.h-entry') }
       expect(posts).not_to be_empty
       posts.each do |path, doc|
         home = path.start_with?('/zh/') ? '/zh/' : '/'
         crumbs = doc.at_css('.breadcrumbs')
         links = crumbs.css('a').map { |a| a['href'] }
-        expect(links).to eq([home, "#{home}categories/tech/"]).or eq([home, "#{home}categories/life/"])
+        expect(links).to eq([home])
         expect(pages).to include(*links)
-        expect(crumbs.css('meta[itemprop="position"]').map { |m| m['content'] }).to eq(%w[1 2 3])
+        expect(crumbs.css('meta[itemprop="position"]').map { |m| m['content'] }).to eq(%w[1 2])
         expect(crumbs.css('li').last.text.strip).to eq(doc.at_css('h1.post-title').text)
       end
     end
 
     it 'renders the requested language before JavaScript runs' do
-      %w[/about/ /categories/tech/ /categories/life/].each do |path|
+      %w[/ /about/].each do |path|
         en = pages.fetch(path)
         zh = pages.fetch("/zh#{path}")
         expect(en.at_css('#languageToggle')['checked']).to be_nil
         expect(zh.at_css('#languageToggle')['checked']).not_to be_nil
         expect(zh.at_css('.language-toggle .toggle-text').text).to eq('中文')
-        next unless path.start_with?('/categories/')
-
-        expect(zh.css('.category h2').map(&:text)).to eq(['目录', '文章列表'])
-        expect(en.css('.category h2').map(&:text)).to eq(['Table of Contents', 'Posts'])
       end
+      expect(pages.fetch('/').at_css('#all-posts-heading').text).to eq('All posts')
+      expect(pages.fetch('/zh/').at_css('#all-posts-heading').text).to eq('全部文章')
+    end
+
+    it 'includes every published post exactly once in its language’s chronological list' do
+      articles = pages.select { |_, doc| doc.at_css('article.h-entry') }
+      expect(articles).not_to be_empty
+      %w[/ /zh/].each do |home|
+        doc = pages.fetch(home)
+        expect(doc.css('.blog-list').length).to eq(1)
+        links = doc.css('.blog-list .post-link').map { |a| a['href'] }
+        expected = articles.keys.select { |path| path.start_with?('/zh/') == (home == '/zh/') }
+        expect(links).not_to be_empty
+        expect(links).to match_array(expected)
+        expect(links.uniq).to eq(links)
+        dates = doc.css('.blog-list time').map { |time| Time.iso8601(time['datetime']) }
+        expect(dates).to eq(dates.sort.reverse)
+        expect(doc.css('.toc, .category-card')).to be_empty
+      end
+    end
+
+    it 'uses one blog navigation link, not Tech and Life, in both languages' do
+      %w[/ /zh/].each do |home|
+        links = pages.fetch(home).css('.site-nav .page-link')
+        expect(links.select { |a| a['href'] == home }.map(&:text)).to eq([home == '/' ? 'Blog' : '博客'])
+        expect(links.map { |a| a['href'] }.grep(%r{/categories/})).to be_empty
+        articles = pages.select { |path, doc| doc.at_css('article.h-entry') && path.start_with?('/zh/') == (home == '/zh/') }
+        articles.each_value { |doc| expect(doc.css('.post-meta .post-category')).to be_empty }
+      end
+    end
+
+    it 'redirects legacy category and archive pages and excludes them from the sitemap' do
+      redirects = {
+        '/categories/tech/' => '/', '/categories/life/' => '/', '/archives/' => '/',
+        '/zh/categories/tech/' => '/zh/', '/zh/categories/life/' => '/zh/'
+      }
+      sitemap = Nokogiri::XML(File.read('_site/sitemap.xml'))
+      sitemap.remove_namespaces!
+      urls = sitemap.css('loc').map { |loc| URI(loc.text).path }
+      redirects.each do |legacy, home|
+        doc = pages.fetch(legacy)
+        expect(doc.at_css('meta[http-equiv="refresh"]')['content']).to eq("0; url=#{home}")
+        expect(URI(doc.at_css('link[rel="canonical"]')['href']).path).to eq(home)
+        expect(doc.at_css('meta[name="robots"]')['content']).to include('noindex')
+        expect(doc.at_css('body a')['href']).to eq(home)
+        expect(doc.css('link[hreflang], .blog-list')).to be_empty
+        expect(urls).not_to include(legacy)
+      end
+      expect(urls).to include('/', '/zh/')
+      expect(urls).to include(*pages.select { |_, doc| doc.at_css('article.h-entry') }.keys)
     end
 
     it 'offers switching only for reciprocal, published translations' do
@@ -67,7 +114,6 @@ RSpec.describe 'Site Tests' do
         end
       end
       expect(pages.fetch('/').at_css('link[hreflang="zh-Hans"]')).not_to be_nil
-      expect(pages.fetch('/archives/').at_css('a[href="/categories/zh/"]')).to be_nil
     end
   end
 
