@@ -28,6 +28,8 @@ Imagine a feature that summarises long product descriptions. It's easy to genera
 
 Better prompts may reduce such errors, but a few successful examples don't tell us how reliably the system works. We need to measure quality and control failures continuously.
 
+I explored this challenge in my [talk at AI Engineer Melbourne](https://conffab.com/presentation/our-ai-hallucinated-in-production-how-we-fixed-it-with-evals/), where I discussed how evaluations can help make AI systems more reliable in production.
+
 ## Evals are the tests for a probabilistic system
 
 Say you're building an AI assistant that summarises product specifications. In ordinary software, you might write a unit test with a known input and expected output. Every time you run it, the output should match.
