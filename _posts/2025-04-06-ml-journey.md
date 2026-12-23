@@ -24,7 +24,7 @@ image: /images/ml.png
 
 ![](/images/ml.png)
 
-When people hear the words "Machine Learning Engineer," they often picture PhD degrees, years of formal study, and deep mathematical expertise. My story is quite different, I don't have a formal AI degree, yet today I'm working as an ML engineer. If you're wondering whether it's possible for you, I'm here to say yes, absolutely!
+When people hear the words "Machine Learning Engineer," they often picture PhD degrees, years of formal study, and deep mathematical expertise. My story is different. I don't have a formal AI degree, yet today I'm working as an ML engineer.
 
 ## My Professional Background
 
@@ -32,33 +32,33 @@ I began my career in IT and later moved into DevOps. Working in this area for al
 
 ## My Turning Point
 
-Like many, my interest sparked with the release of ChatGPT. Before ChatGPT, AI seemed distant and abstract to me. But interacting with ChatGPT changed everything. Witnessing firsthand what Generative AI could achieve made me an instant believer. Suddenly, I saw the future unfolding right in front of me, and I desperately wanted to be part of it.
+Like many people, I became interested in AI when ChatGPT came out. AI had always seemed distant and abstract to me. Once I tried ChatGPT myself, I could see what generative AI might make possible, and I wanted to work on it.
 
 ## How I Learned ML Without a Degree
 
 ### Starting with Fundamentals
 
-I jumped straight into online courses, beginning with Andrew Ng’s deeplearning.ai specialisation. These courses helped demystify complex topics, providing a strong foundation in neural networks, deep learning, and practical machine learning concepts.
+I jumped straight into online courses, beginning with Andrew Ng’s deeplearning.ai specialisation. These courses helped me understand neural networks, deep learning, and the basics of machine learning.
 
 ### Combining DevOps and ML
 
-Leveraging my DevOps experience, I quickly identified the intersection of my existing skills with machine learning—MLOps. I studied our company's internal ML team's platform, spotted areas for improvement, and collaborated closely with them. Eventually, I delivered a tech talk at our internal conference, showcasing the ML platform and highlighting how traditional DevOps could transform ML workflows.
+My DevOps experience gave me a natural starting point: MLOps. I studied our company's internal ML team's platform, spotted areas for improvement, and collaborated closely with them. Eventually, I delivered a tech talk at our internal conference, showcasing the ML platform and highlighting how traditional DevOps could transform ML workflows.
 
 ### Hands-on Experience and Hackathons
 
-Learning ML became hands-on when I participated in an internal hackathon, building a Retrieval-Augmented Generation (RAG) chatbot. Not only was it challenging and exciting, but our bot won the hackathon! This reinforced my belief that practical projects accelerate learning and build credibility.
+Learning ML became hands-on when I participated in an internal hackathon, building a Retrieval-Augmented Generation (RAG) chatbot. Our bot won the hackathon! Building it was a great way to put what I'd been learning into practice.
 
 ### Learning through Building and Sharing
 
-Beyond structured courses, I embraced practical advices from fast.ai and developed numerous projects. I consistently shared these projects through demos, internal presentations, and [blog posts](/). Writing publicly and participating in podcasts about AI helped me consolidate my learning and built my credibility in the ML community.
+I also followed fast.ai's practical advice and built projects of my own. I shared them through demos, internal presentations, and [blog posts](/). Writing and talking about AI on podcasts helped me understand what I'd learned and gain credibility in the ML community.
 
 ## Taking the Leap
 
-An opportunity arose internally after a while—a short-term secondment with one of our ML teams. Despite the risk and uncertainty around job security after the secondment, I decided to seize the opportunity. Thankfully, my managers were incredibly supportive. This experience was instrumental in helping me transition fully into ML.
+An opportunity arose internally after a while—a short-term secondment with one of our ML teams. I didn't know what would happen to my job after the secondment, but I took the opportunity. My managers were very supportive, and the experience helped me move into ML full-time.
 
 ## The Next Opportunity
 
-Just three months later, another internal opportunity appeared—a permanent role in a dedicated ML team. I applied and was thrilled to join this fantastic group of engineers. Now, my daily work involves practical ML projects, playing with cutting-edge Generative AI, and building reliable, scalable ML systems that directly serve millions of users. The combination of my newly acquired ML skills and strong engineering foundation empowered me to contribute meaningfully from day one.
+Just three months later, another internal opportunity appeared—a permanent role in a dedicated ML team. I applied and was thrilled to join this fantastic group of engineers. Now, my daily work involves practical ML projects, playing with cutting-edge Generative AI, and building reliable, scalable ML systems that directly serve millions of users. Having both ML skills and a background in engineering helped me contribute from day one.
 
 ## If You Are Thinking The Same
 
@@ -71,4 +71,4 @@ Just three months later, another internal opportunity appeared—a permanent rol
 
 <img src="/images/yes.png" alt="ML image" style="max-width: 30%; height: auto;">
 
-If you've ever doubted whether you could transition into Machine Learning without a formal degree—let my journey be proof that you can. Stay curious, leverage your existing expertise, embrace practical projects, and seize opportunities when they appear. Your path into ML is waiting for you to take your first step!
+If you're thinking about moving into ML without a formal degree, my experience is one example of how it can work. Start with what you already know, build something, share it, and look for opportunities to use what you've learned.

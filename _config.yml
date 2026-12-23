@@ -80,7 +80,7 @@ head_includes:
 
 # Giscus Comments (GitHub Discussions)
 giscus:
-  enabled: true
+  enabled: false
   repo: "Guoest/Guoest.github.io"
   repo_id: "R_kgDOLKOEAg"
   category: "General"

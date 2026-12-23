@@ -19,11 +19,11 @@ permalink: /zh/life/tech/2024/09/08/sing-story.html
 
 ## 背景故事
 
-音乐能让我6个月大的女儿笑逐颜开，特别是[Raising Children Network](https://raisingchildren.net.au/guides/baby-karaoke)上的婴儿卡拉OK。但有一个问题：即使这些视频在播放列表中，每个视频都需要手动点击播放。所以我妻子让我找一个真正免手动的解决方案，这样我们就能不间断地享受音乐了。
+每次听音乐，我6个月大的女儿都会笑起来，特别是[Raising Children Network](https://raisingchildren.net.au/guides/baby-karaoke)上的婴儿卡拉OK。但有一个问题：即使这些视频在播放列表中，每个视频都需要手动点击播放。所以我妻子让我找一个真正免手动的解决方案，这样我们就能不间断地享受音乐了。
 
 作为一名机器学习工程师，解决方案中必须要有AI。所以我很快就排除了下载所有视频并创建YouTube播放列表的想法，这需要太多人工操作了。我还发现有一个婴儿卡拉OK的移动应用，但歌曲集不同且少得多，所以那也不是一个好选择。
 
-我最终得出结论，需要构建一个类似Raising Children Network的网页，但带有自动播放功能。然而，我不是网页开发者，一生中写过的HTML代码可能不到100行。所以，很自然地，我求助于ChatGPT。
+最后我决定做一个类似 Raising Children Network 的网页，加上自动播放功能。但我不是前端开发人员，这辈子写过的 HTML 可能还不到100行。于是我找了 ChatGPT 帮忙。
 
 ## 成果展示
 
@@ -110,15 +110,15 @@ permalink: /zh/life/tech/2024/09/08/sing-story.html
 ```
 ## 开发历程
 
-这个过程其实挺有趣的。我复制了[Raising Children Network](https://raisingchildren.net.au/guides/baby-karaoke)页面的全部HTML，告诉ChatGPT我想要视频自动播放。经过几次尝试，它使用JavaScript实现了。然后我截取了它刚刚构建的页面截图，发回给ChatGPT，让它修复样式和格式。最终，我们得到了最终方案。再次强调，这是[页面](/life/2024/09/04/sing-zoe.html)，现在我可以打开页面，免手动地和女儿一起享受音乐了。如果你也遇到婴儿卡拉OK的同样问题，欢迎使用。
+这个过程其实挺有趣的。我复制了[Raising Children Network](https://raisingchildren.net.au/guides/baby-karaoke)页面的全部HTML，告诉ChatGPT我想要视频自动播放。经过几次尝试，它使用JavaScript实现了。然后我截取了它刚刚构建的页面截图，发回给ChatGPT，让它修复样式和格式。这样反复修改了几次，就有了现在的[页面](/life/2024/09/04/sing-zoe.html)。现在我打开网页，就可以不用一直点击屏幕，和女儿一起听音乐了。如果你也有同样的烦恼，欢迎使用。
 
 ![](/images/chatgpt.png "截图驱动的开发")
 
 
 ## 心得体会
 
-这就是生成式AI如何重塑现状。
+这次经历让我看到了生成式 AI 的实际用处。
 
-你不需要成为开发者或机器学习工程师，就能用ChatGPT把你的想法变成原型。这完全符合[精益创业](https://theleanstartup.com/)的方法：快速原型、快速市场测试、快速反馈和快速迭代。一旦你找到一个成功的想法，就把它纳入内部，雇佣开发者来完善和构建——很可能也会借助ChatGPT的帮助。
+你不需要成为开发者或机器学习工程师，就能用ChatGPT把你的想法变成原型。这完全符合[精益创业](https://theleanstartup.com/)的方法：先做原型，再测试市场、收集反馈并迭代。如果想法得到验证，再请开发人员进一步完善和开发，很可能仍然会用到 ChatGPT。
 
-那么，你的成功想法是什么呢？
+你有没有一个一直想尝试、却没时间动手的想法？

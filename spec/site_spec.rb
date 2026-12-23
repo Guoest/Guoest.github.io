@@ -116,6 +116,15 @@ RSpec.describe 'Site Tests' do
       expect(urls).to include(*pages.select { |_, doc| doc.at_css('article.h-entry') }.keys)
     end
 
+    it 'does not render the comments section or load third-party commenting scripts' do
+      posts = pages.select { |_, doc| doc.at_css('article.h-entry') }
+      expect(posts).not_to be_empty
+      posts.each_value do |doc|
+        expect(doc.css('.giscus-comments, .giscus-container, #disqus_thread')).to be_empty
+        expect(doc.css('script[src*="giscus.app"], script[src*="disqus.com"], link[href*="giscus-custom.css"]')).to be_empty
+      end
+    end
+
     it 'offers switching only for reciprocal, published translations' do
       pages.each do |path, doc|
         alternates = doc.css('link[hreflang]').to_h { |link| [link['hreflang'], URI(link['href']).path] }

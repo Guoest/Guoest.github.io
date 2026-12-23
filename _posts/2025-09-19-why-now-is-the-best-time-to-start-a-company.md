@@ -21,31 +21,29 @@ image: /images/ai-startup.jpg
 
 ## Introduction
 
-There are moments in history when the world quietly shifts beneath our feet. Most people don't notice until it's too late. But if you're paying attention right now, you can feel it: we're living through one of those rare inflection points.
-
-This is not a time for hesitation. This is a time for building.
+I think we're in one of those periods when technology changes what a small team can build. For anyone interested in starting a company, this is worth paying attention to.
 
 ## AI as Infrastructure, Not Just a Tool
 
 Artificial Intelligence isn't just another shiny app feature. It's a new layer of infrastructure—like electricity, like the internet.
 
-We're only just beginning to see what becomes possible when you embed intelligence directly into software, products, and everyday workflows. And the difference is staggering: tasks that once took hours are done in seconds; decisions that used to require teams are now made by agents in real-time.
+We're only just beginning to see what becomes possible when you embed intelligence directly into software, products, and everyday workflows. The difference is already visible: tasks that once took hours are done in seconds; decisions that used to require teams are now made by agents in real-time.
 
-If you're a builder, this is your playground.
+For people who enjoy building things, it's an exciting time.
 
 ## The Capability-Application Gap
 
-Here's the paradox: AI is racing ahead faster than we know what to do with it. The technology is already breathtaking—but the actual applications we see in the world are still basic, underwhelming, and a bit repetitive (how many AI slide deck tools do we really need?).
+Here's the paradox: AI is racing ahead faster than we know what to do with it. The technology is impressive, but many of the applications we see are still basic and a bit repetitive (how many AI slide deck tools do we really need?).
 
-This is the gap. This is the opportunity.
+That's where I see an opportunity.
 
 As Sam Altman put it, "This is the best f**king time ever to start a company."
 
-Not to build another ChatGPT wrapper. But to invent the future. To ask new questions, not just generate new answers.
+I'd rather use this opportunity to solve problems we haven't been able to tackle before than build another ChatGPT wrapper.
 
 ## Startup Agility vs Enterprise Paralysis
 
-Let's be honest: most big companies are paralyzed. They have existing revenue streams to protect. Reputations to guard. Legal teams to please. And AI? It's messy. Risky. Iterative.
+Big companies have existing revenue streams, reputations and legal obligations to protect. Experimenting with AI takes time and involves risk.
 
 To win with AI, you need to move fast, break a few things, and constantly adapt. That's not how enterprises operate—but it's exactly what startups are built for.
 
@@ -63,14 +61,12 @@ or
 
 That window is now.
 
-Not everyone needs to start a company. But if you've felt the itch—if you've been dreaming, prototyping, exploring—don't let this moment pass you by. You don't need it all figured out. You just need to start.
+Not everyone needs to start a company. But if you've been thinking about it and testing ideas, you don't need to have everything figured out before starting.
 
 ## Conclusion
 
-So yes, the tech is ready. The world is shifting. And the people crazy enough to build something new? They're going to shape the next decade.
-
-Why not you?
+I think the technology is ready. The people who work out how best to use it will help shape the next decade.
 
 ---
 
-{% include alert.html text="💡 **Remember**: The best time to plant a tree was 20 years ago. The second best time is now." %}
+{% include alert.html text="**Remember**: The best time to plant a tree was 20 years ago. The second best time is now." %}
