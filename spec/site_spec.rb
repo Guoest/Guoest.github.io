@@ -69,6 +69,22 @@ RSpec.describe 'Site Tests' do
       end
     end
 
+    it 'renders a main image alongside every article in both languages' do
+      %w[/ /zh/].each do |home|
+        rows = pages.fetch(home).css('.blog-list .blog-row')
+        rows.each do |row|
+          image = row.at_css('a.post-link img.blog-thumbnail')
+          expect(image).not_to be_nil
+          expect(image['src']).not_to be_empty
+          expect(image['alt']).to eq('')
+          expect(File.exist?(File.join('_site', image['src'].delete_prefix('/')))).to be true
+        end
+      end
+      expect(pages.fetch('/').at_css('a[href="/life/2026/12/11/ai-utopia.html"] img')['src']).to eq('/images/ai-utopia/weekday-walk.webp')
+      expect(pages.fetch('/zh/').at_css('a[href="/zh/tech/2024/02/03/vstar.html"] img')['src']).to eq('/images/vstar-architecture.png')
+      expect(pages.fetch('/zh/').css('.blog-thumbnail').map { |img| img['src'] }).not_to include('/images/profile.jpeg')
+    end
+
     it 'uses one blog navigation link, not Tech and Life, in both languages' do
       %w[/ /zh/].each do |home|
         links = pages.fetch(home).css('.site-nav .page-link')

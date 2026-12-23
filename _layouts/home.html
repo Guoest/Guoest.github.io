@@ -20,9 +20,29 @@ layout: default
     <h2 id="all-posts-heading">{{ list_title }}</h2>
     <ul class="blog-list">
       {%- for post in posts -%}
+      {%- assign cover = post.image | default: post.thumbnail -%}
+      {%- if cover == nil and post.lang == 'zh' -%}
+        {%- assign original_path = post.path | remove_first: 'zh/' -%}
+        {%- assign original = site.posts | where: "path", original_path | first -%}
+        {%- assign cover = original.image | default: original.thumbnail -%}
+      {%- endif -%}
+      {%- unless cover -%}
+        {%- if post.content contains '<img' -%}
+            {%- assign first_img = post.content | split: '<img' | slice: 1 | first -%}
+          {%- if first_img contains 'src="' -%}
+            {%- assign cover = first_img | split: 'src="' | last | split: '"' | first -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- assign cover = cover | default: '/images/profile.jpeg' -%}
       <li class="blog-row" id="{{ post.date | date: '%Y-%m-%d' }}-{{ post.title | slugify }}">
-        <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
-        <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <a class="post-link blog-entry" href="{{ post.url | relative_url }}">
+          <img class="blog-thumbnail" src="{% if cover contains '://' %}{{ cover | escape }}{% else %}{{ cover | relative_url | escape }}{% endif %}" alt="" width="176" height="110" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+          <div class="blog-entry-copy">
+            <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+            <h3>{{ post.title | escape }}</h3>
+          </div>
+        </a>
       </li>
       {%- endfor -%}
     </ul>
@@ -43,13 +63,18 @@ layout: default
   .blog-home .blog-intro p { margin: 0; color: var(--caption-color); }
   .blog-home .blog-posts h2 { font-size: 1.35rem; margin-bottom: .4rem; }
   .blog-home .blog-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border-color); }
-  .blog-home .blog-row { display: grid; grid-template-columns: 125px minmax(0, 1fr); align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--border-color); }
-  .blog-home .blog-row h3 { margin: 0; font-size: 1.05rem; line-height: 1.45; }
-  .blog-home .blog-row .post-link { display: inline; font-size: inherit; font-weight: 500; overflow-wrap: anywhere; }
-  .blog-home .blog-date { font-size: .85rem; color: var(--caption-color); font-variant-numeric: tabular-nums; }
+  .blog-home .blog-row { border-bottom: 1px solid var(--border-color); }
+  .blog-home .blog-entry { display: grid; grid-template-columns: 176px minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1rem 0; text-decoration: none; }
+  .blog-home .blog-entry:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+  .blog-home .blog-thumbnail { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; background: var(--code-bg); }
+  .blog-home .blog-entry-copy { min-width: 0; }
+  .blog-home .blog-entry h3 { margin: .2rem 0 0; font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--heading-color); overflow-wrap: anywhere; }
+  .blog-home .blog-entry:hover h3 { color: var(--link-color); text-decoration: underline; }
+  .blog-home .blog-date { display: block; font-size: .85rem; color: var(--caption-color); font-variant-numeric: tabular-nums; }
   .blog-home .blog-support { margin-top: 3rem; }
   @media (max-width: 600px) {
-    .blog-home .blog-row { grid-template-columns: 1fr; gap: .2rem; padding: .8rem 0; }
+    .blog-home .blog-entry { grid-template-columns: 104px minmax(0, 1fr); gap: .85rem; padding: .8rem 0; }
+    .blog-home .blog-entry h3 { font-size: 1rem; }
     .blog-home .blog-intro h1 { font-size: 1.7rem; }
   }
 </style>
