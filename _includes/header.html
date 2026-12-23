@@ -15,14 +15,12 @@
 
         <div class="trigger">
           {% if page.url contains '/zh' %}
-            <a class="page-link" href="/zh/categories/tech/">技术</a>
-            <a class="page-link" href="/zh/categories/life/">生活</a>
+            <a class="page-link" href="/zh/"{% if page.url == '/zh/' %} aria-current="page"{% endif %}>博客</a>
             <a class="page-link" href="/zh/about/">关于</a>
             <a class="page-link" href="/zh/chat/">与Yicheng聊天</a>
             <a class="page-link" href="/zh/subscribe.html">订阅</a>
           {% else %}
-            <a class="page-link" href="/categories/tech/">Tech</a>
-            <a class="page-link" href="/categories/life/">Life</a>
+            <a class="page-link" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Blog</a>
             <a class="page-link" href="/about/">About</a>
             <a class="page-link" href="/chat/">Chat with Yicheng</a>
             <a class="page-link" href="/subscribe.html">Subscribe</a>

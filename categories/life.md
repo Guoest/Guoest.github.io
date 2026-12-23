@@ -1,9 +1,7 @@
 ---
-layout: category
-title: Life
-category: life
+layout: blog_redirect
+lang: en
 permalink: /categories/life/
-description: Personal stories, reflections, and life experiences. Exploring the human side of a tech professional's journey, from endurance sports to family moments and creative projects.
+redirect_target: /
+sitemap: false
 ---
-
-Personal stories, reflections, and experiences about life beyond technology.

@@ -1,12 +1,9 @@
 {% assign home = '/' %}
-{% assign home_label = 'Home' %}
+{% assign home_label = 'Blog' %}
 {% if page.lang == 'zh' %}
   {% assign home = '/zh/' %}
-  {% assign home_label = '首页' %}
+  {% assign home_label = '博客' %}
 {% endif %}
-{% assign categories = page.categories | where_exp: 'name', "name != 'zh'" %}
-{% assign category_path = home | append: 'categories/' | append: categories.first | append: '/' %}
-{% assign category_page = site.pages | where: 'url', category_path | first %}
 
 <nav aria-label="Breadcrumb" class="breadcrumbs">
   <ol itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -18,17 +15,9 @@
       <meta itemprop="position" content="1" />
     </li>
 
-    {% if category_page %}
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a itemprop="item" href="{{ category_page.url | relative_url }}">
-          <span itemprop="name">{{ category_page.title | escape }}</span>
-        </a>
-        <meta itemprop="position" content="2" />
-      </li>
-    {% endif %}
     <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
       <span itemprop="name">{{ page.title | escape }}</span>
-      <meta itemprop="position" content="{% if category_page %}3{% else %}2{% endif %}" />
+      <meta itemprop="position" content="2" />
     </li>
   </ol>
 </nav>

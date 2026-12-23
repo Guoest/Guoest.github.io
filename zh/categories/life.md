@@ -1,9 +1,7 @@
 ---
-layout: category
-title: 生活
-category: life
+layout: blog_redirect
 lang: zh
 permalink: /zh/categories/life/
+redirect_target: /zh/
+sitemap: false
 ---
-
-关于技术之外的生活的个人故事、反思和体验。
