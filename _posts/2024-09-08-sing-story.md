@@ -23,7 +23,7 @@ Music lights up my 6-month-old daughter’s face, especially the baby karaoke fr
 
 As a machine learning engineer, having AI in the solution is a must. So I quickly ruled out the idea of downloading all the videos and creating a YouTube playlist, there's too much human involved. I also found there’s a mobile app for baby karaoke, but the song collection is different and much shorter, so that wasn’t an option either.
 
-I finally concluded that I’d need to build a webpage similar to Raising Children Network but with an autoplay feature. However, I’m not a web developer and have probably written fewer than 100 lines of HTML in my life. So, naturally, I turned to ChatGPT. 
+I decided to build a webpage like Raising Children Network's, but with autoplay. I'm not a web developer and have probably written fewer than 100 lines of HTML in my life. So I turned to ChatGPT. 
 
 ## The Results
 
@@ -117,8 +117,6 @@ The process turned out to be quite fun. I copied the entire HTML from the [Raisi
 
 ## The Takeaway
 
-This is how GenAI is reshaping the landscape. 
-
-You don’t need to be a developer or machine learning engineer to turn your idea into a prototype with ChatGPT. It aligns perfectly with the [lean startup](https://theleanstartup.com/) approach: rapid prototyping, quick market testing, fast feedback, and swift iteration. Once you find a winning idea, you bring it in-house, hire developers to refine and build it out—likely with ChatGPT’s help as well. 
+I like how quickly ChatGPT turned a small problem I had at home into a working prototype. You don’t need to be a developer or machine learning engineer to try this yourself. It fits the [lean startup](https://theleanstartup.com/) approach: build a prototype, test it, get feedback, and improve it. Once you find an idea worth pursuing, you can hire developers to build it properly, likely with ChatGPT’s help as well. 
 
 So, what’s your winning idea?

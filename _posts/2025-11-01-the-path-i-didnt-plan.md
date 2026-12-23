@@ -27,7 +27,7 @@ author_bio: "AI Engineer with 10+ years in tech, experiencing waves from interne
 
 I have been attending Toastmasters International for a while now, working to improve my public speaking confidence. Recently, I was honored to receive the best speaker award from our last meeting.
 
-While there are elements of the presentation I can't show in written format—the pauses, the gestures, the eye contact—but here it is my script nonetheless. This is the true story of how I came to become who I am today.
+The pauses, gestures and eye contact don't come through on the page, but here's the script. It's the story of how I ended up doing what I do today.
 
 ![](/images/the-path-i-didnt-plan/best-speaker.jpg)
 
@@ -67,7 +67,7 @@ While there are elements of the presentation I can't show in written format—th
 
 I reflected on the same journey during my talk with students at Caufield Grammar School. They’re growing up in a world where technology moves faster than ever. Many of the jobs they’ll have one day don’t even exist yet. How do you plan for a future like that?
 
-The real insight isn't just about career pivots. It's about **how the dots connect in ways you can’t predict**. 
+What keeps coming back to me is how the dots connect in ways you can’t predict. 
 
 ### Three Takeaways from 10 Years in Tech
 
@@ -83,13 +83,13 @@ We grow up believing there’s a straight line from where we are to where we wan
 
 Failure hurts. Success feels safe. But the real magic happens somewhere between those two—when you’re uncertain, hopeful, and still moving forward. That’s where growth lives.
 
-{% include info.html text="💭 **Question for you**: What detour in your life led you somewhere unexpected but exactly where you needed to go?" %}
+{% include info.html text="**Question for you**: What detour in your life led you somewhere unexpected but exactly where you needed to go?" %}
 
 <p style="text-align: center;">• • •</p>
 
 ## Why This Matters for Your Journey
 
-Maybe you’re switching careers. Maybe you’re learning something completely new. Maybe you’re just standing at the edge of uncertainty, wondering if you’re ready.
+If you’re switching careers or learning something completely new, it's natural to wonder if you're ready.
 
 Here’s what I’ve learned: the path that scares you is often the one that transforms you.
 
